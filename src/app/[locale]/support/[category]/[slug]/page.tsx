@@ -13,6 +13,10 @@ import { ArticleNavigation } from "@/components/help/ArticleNavigation";
 import { RoleBadge, PlatformBadge } from "@/components/help/Badges";
 import { mdxComponents } from "@/components/help/mdxComponents";
 
+// Only pre-built addresses: otherwise every bot request such as /alfa.php is
+// rendered as a 404 and stored on the server's disk.
+export const dynamicParams = false;
+
 type Params = Promise<{ locale: string; category: string; slug: string }>;
 
 // Every locale must define the exact same {category, slug} pairs — see

@@ -7,6 +7,10 @@ import { Breadcrumbs } from "@/components/help/Breadcrumbs";
 import { HelpSidebar } from "@/components/help/HelpSidebar";
 import { ArticleCard } from "@/components/help/ArticleCard";
 
+// Only pre-built addresses: otherwise every bot request such as /alfa.php is
+// rendered as a 404 and stored on the server's disk.
+export const dynamicParams = false;
+
 type Params = Promise<{ locale: string; category: string }>;
 
 export function generateStaticParams() {

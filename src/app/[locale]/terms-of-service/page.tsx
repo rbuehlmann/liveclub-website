@@ -1,6 +1,10 @@
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 
+// Only pre-built addresses: otherwise every bot request such as /alfa.php is
+// rendered as a 404 and stored on the server's disk.
+export const dynamicParams = false;
+
 type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }) {

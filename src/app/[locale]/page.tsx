@@ -3,6 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import HomeClient from "./HomeClient";
 
+// Only pre-built addresses: otherwise every bot request such as /alfa.php is
+// rendered as a 404 and stored on the server's disk.
+export const dynamicParams = false;
+
 type Params = Promise<{ locale: string }>;
 
 // Same helper shape as [publicClubId]/page.tsx and team/[publicTeamId]/

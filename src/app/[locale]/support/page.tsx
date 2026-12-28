@@ -6,6 +6,10 @@ import { HELP_CATEGORIES } from "@/lib/help/categories";
 import { SearchBar } from "@/components/help/SearchBar";
 import { ArticleCard } from "@/components/help/ArticleCard";
 
+// Only pre-built addresses: otherwise every bot request such as /alfa.php is
+// rendered as a 404 and stored on the server's disk.
+export const dynamicParams = false;
+
 type Params = Promise<{ locale: string }>;
 
 export default async function HelpHomePage({ params }: { params: Params }) {
