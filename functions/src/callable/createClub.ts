@@ -4,7 +4,7 @@ import { db, auth } from "../firebaseAdmin";
 import { generateUniquePublicClubId } from "../lib/publicClubId";
 import { upsertLicense } from "../lib/license";
 import { sendMail, LIVECLUB_TEAM_EMAIL } from "../lib/mailer";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 import { smtpPassword } from "../lib/secrets";
 
 const TRIAL_DAYS = 30;
@@ -124,7 +124,7 @@ export const createClub = onCall<CreateClubRequest>({ secrets: [smtpPassword] },
   await sendMail({
     to: LIVECLUB_TEAM_EMAIL,
     subject: renderTemplate(template.subject, vars),
-    html: renderTemplate(template.html, vars),
+    html: renderHtmlTemplate(template.html, vars),
   }).catch(() => undefined);
 
   return { clubId: clubRef.id, publicClubId };

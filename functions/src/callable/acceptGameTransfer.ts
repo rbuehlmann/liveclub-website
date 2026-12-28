@@ -3,7 +3,7 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { db } from "../firebaseAdmin";
 import { smtpPassword } from "../lib/secrets";
 import { editorDisplayName, resolveEditorClubId, sendToEditorIfOptedIn } from "../lib/gameEditors";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 import { sendMail } from "../lib/mailer";
 
 interface AcceptGameTransferRequest {
@@ -136,7 +136,7 @@ export const acceptGameTransfer = onCall<AcceptGameTransferRequest>(
         uid,
         "gameTakenOver",
         renderTemplate(takenOverTemplate.subject, vars),
-        renderTemplate(takenOverTemplate.html, vars)
+        renderHtmlTemplate(takenOverTemplate.html, vars)
       ),
     ];
     // No previous editor to notify for an open-claim (game.mainEditorUid
@@ -148,7 +148,7 @@ export const acceptGameTransfer = onCall<AcceptGameTransferRequest>(
           result.previousEditorUid,
           "gameHandedOff",
           renderTemplate(handedOffTemplate.subject, vars),
-          renderTemplate(handedOffTemplate.html, vars)
+          renderHtmlTemplate(handedOffTemplate.html, vars)
         )
       );
     }
@@ -169,7 +169,7 @@ export const acceptGameTransfer = onCall<AcceptGameTransferRequest>(
           sendMail({
             to: contactEmail,
             subject: renderTemplate(adminTemplate.subject, adminVars),
-            html: renderTemplate(adminTemplate.html, adminVars),
+            html: renderHtmlTemplate(adminTemplate.html, adminVars),
           }).catch(() => undefined)
         );
       }

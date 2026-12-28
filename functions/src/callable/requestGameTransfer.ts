@@ -3,7 +3,7 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { db } from "../firebaseAdmin";
 import { smtpPassword } from "../lib/secrets";
 import { resolveEditorClubId, sendToEditorIfOptedIn } from "../lib/gameEditors";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 
 function formatDateDe(date: Date): string {
   return date.toLocaleDateString("de-CH", { year: "numeric", month: "2-digit", day: "2-digit" });
@@ -108,7 +108,7 @@ export const requestGameTransfer = onCall<RequestGameTransferRequest>(
           uid,
           "gameTakeoverInvite",
           renderTemplate(template.subject, vars),
-          renderTemplate(template.html, vars)
+          renderHtmlTemplate(template.html, vars)
         )
       )
     );

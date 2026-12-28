@@ -2,7 +2,7 @@ import { onDocumentCreated } from "firebase-functions/v2/firestore";
 import { db } from "../firebaseAdmin";
 import { sendMail } from "../lib/mailer";
 import { smtpPassword } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 
 const SITE_ORIGIN = "https://liveclub.app";
 
@@ -38,7 +38,7 @@ export const onInvitationCreate = onDocumentCreated(
     await sendMail({
       to: email,
       subject: renderTemplate(template.subject, vars),
-      html: renderTemplate(template.html, vars),
+      html: renderHtmlTemplate(template.html, vars),
     });
   }
 );

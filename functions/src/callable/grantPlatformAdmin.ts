@@ -8,25 +8,13 @@ import { getAuth } from "firebase-admin/auth";
 // very first time, before any other admin exists to invite you.
 const ALLOWED_EMAILS = ["raffael.buehlmann@gmail.com"];
 
-// Gmail (and most providers) ignore a "+anything" suffix on the local part
-// for delivery — raffael.buehlmann+basketballtest@gmail.com still lands in
-// the same inbox as the base address. Stripping it before comparing lets
-// the one real admin register throwaway test accounts (2026-09-11 — e.g.
-// one per sport, to test the new multi-sport onboarding gate without
-// needing a fresh real mailbox each time) that still self-grant admin
-// access, without opening this up to anyone else's email address.
-function stripPlusAlias(email: string): string {
-  const [local, domain] = email.split("@");
-  if (!domain) return email;
-  return `${local.split("+")[0]}@${domain}`;
-}
-
 export const grantPlatformAdmin = onCall(async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "Anmeldung erforderlich.");
   }
   const email = request.auth.token.email?.toLowerCase();
-  if (!email || !ALLOWED_EMAILS.includes(stripPlusAlias(email))) {
+  // Exact match and verified: anyone can register an unverified address.
+  if (!email || request.auth.token.email_verified !== true || !ALLOWED_EMAILS.includes(email)) {
     throw new HttpsError("permission-denied", "Kein Zugriff.");
   }
 

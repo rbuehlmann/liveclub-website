@@ -24,9 +24,17 @@ export const syncClubClaims = onCall(async (request) => {
   ]);
   const data = userSnap.data();
   const clubIds: string[] = data?.clubIds ?? [];
-  const clubRoles: Record<string, string> = data?.clubRoles ?? {};
-  const primaryClubId = clubIds[0] ?? null;
-  const role = primaryClubId ? clubRoles[primaryClubId] ?? null : null;
+  // The member doc (server-written only) is the source of truth for the role.
+  let primaryClubId: string | null = null;
+  let role: string | null = null;
+  for (const clubId of clubIds) {
+    const member = await db.collection("clubs").doc(clubId).collection("members").doc(uid).get();
+    if (member.exists) {
+      primaryClubId = clubId;
+      role = (member.data()?.role as string | undefined) ?? null;
+      break;
+    }
+  }
 
   // setCustomUserClaims always REPLACES the whole claims object, never
   // merges — this function only ever owns clubId/role, so every *other*

@@ -3,7 +3,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../firebaseAdmin";
 import { sendMail, LIVECLUB_TEAM_EMAIL } from "../lib/mailer";
 import { smtpPassword } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 
 interface HideTeamInfoRequest {
   infoId: string;
@@ -87,7 +87,7 @@ export const hideTeamInfo = onCall<HideTeamInfoRequest>(
     };
     const template = await getTemplate(db, "teamInfoHidden");
     const subject = renderTemplate(template.subject, vars);
-    const html = renderTemplate(template.html, vars);
+    const html = renderHtmlTemplate(template.html, vars);
 
     const recipients = new Set<string>([LIVECLUB_TEAM_EMAIL]);
     const contactEmail = clubSnap.data()?.contactEmail as string | undefined;

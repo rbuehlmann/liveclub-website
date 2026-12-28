@@ -4,7 +4,7 @@ import { db } from "../firebaseAdmin";
 import { upsertLicense, LicenseType, LicenseTier } from "../lib/license";
 import { sendMail, LIVECLUB_TEAM_EMAIL } from "../lib/mailer";
 import { smtpPassword } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 
 type AdminLicenseAction = "setValidUntil" | "suspend";
 const ACTIONS: AdminLicenseAction[] = ["setValidUntil", "suspend"];
@@ -114,7 +114,7 @@ export const adminSetLicense = onCall<AdminSetLicenseRequest>(
       const vars = { clubName: clubData.name ?? "", reason };
       const template = await getTemplate(db, "clubDeactivated");
       const subject = renderTemplate(template.subject, vars);
-      const html = renderTemplate(template.html, vars);
+      const html = renderHtmlTemplate(template.html, vars);
       await sendMail({ to: contactEmail, subject, html }).catch(() => undefined);
       await sendMail({ to: LIVECLUB_TEAM_EMAIL, subject: `[Kopie] ${subject}`, html }).catch(() => undefined);
     }

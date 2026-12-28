@@ -2,7 +2,7 @@ import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { db, auth } from "../firebaseAdmin";
 import { sendMail } from "../lib/mailer";
 import { smtpPassword } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 
 /**
  * Lets a signed-in user delete their own personal account and data —
@@ -37,7 +37,9 @@ export const deleteOwnAccount = onCall({ secrets: [smtpPassword] }, async (reque
   await Promise.all(
     clubIds.map(async (clubId) => {
       const clubRef = db.collection("clubs").doc(clubId);
-      await clubRef.collection("members").doc(uid).delete();
+      const memberRef = clubRef.collection("members").doc(uid);
+      if (!(await memberRef.get()).exists) return;
+      await memberRef.delete();
       const clubSnap = await clubRef.get();
       const clubData = clubSnap.data();
       const contactEmail = clubData?.contactEmail as string | undefined;
@@ -46,7 +48,7 @@ export const deleteOwnAccount = onCall({ secrets: [smtpPassword] }, async (reque
         await sendMail({
           to: contactEmail,
           subject: renderTemplate(template.subject, vars),
-          html: renderTemplate(template.html, vars),
+          html: renderHtmlTemplate(template.html, vars),
         }).catch(() => undefined);
       }
     })

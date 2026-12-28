@@ -2,7 +2,8 @@ import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { db, auth } from "../firebaseAdmin";
 import { sendMail } from "../lib/mailer";
 import { smtpPassword } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { allowMail } from "../lib/mailThrottle";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 
 const SITE_ORIGIN = "https://liveclub.app";
 
@@ -30,6 +31,8 @@ export const sendVerificationEmail = onCall(
       throw new HttpsError("failed-precondition", "Kein E-Mail-Adresse am Konto.");
     }
 
+    if (!(await allowMail("verification", request.auth.uid))) return { ok: true };
+
     const verificationUrl = await auth.generateEmailVerificationLink(email, {
       url: `${SITE_ORIGIN}/login`,
     });
@@ -40,7 +43,7 @@ export const sendVerificationEmail = onCall(
     await sendMail({
       to: email,
       subject: renderTemplate(template.subject, vars),
-      html: renderTemplate(template.html, vars),
+      html: renderHtmlTemplate(template.html, vars),
     });
 
     return { ok: true };

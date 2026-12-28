@@ -3,7 +3,7 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { db } from "../firebaseAdmin";
 import { sendMail } from "../lib/mailer";
 import { smtpPassword } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 import { editorDisplayName, eligibleEditorsForTeam, sendToEditorIfOptedIn } from "../lib/gameEditors";
 
 // A "same fixture" match only counts if the two entries are within this many
@@ -263,7 +263,7 @@ export const createGame = onCall<CreateGameRequest>(
           awayTeamName,
         };
         const subject = renderTemplate(template.subject, vars);
-        const html = renderTemplate(template.html, vars);
+        const html = renderHtmlTemplate(template.html, vars);
         await Promise.all(
           opponentEligible.map((editorUid) =>
             sendToEditorIfOptedIn(editorUid, "gameTakeoverInvite", subject, html)
@@ -294,7 +294,7 @@ export const createGame = onCall<CreateGameRequest>(
           awayTeamName,
         };
         const subject = renderTemplate(template.subject, vars);
-        const html = renderTemplate(template.html, vars);
+        const html = renderHtmlTemplate(template.html, vars);
         await Promise.all(
           Array.from(recipients).map((editorUid) =>
             sendToEditorIfOptedIn(editorUid, "gameTakeoverInvite", subject, html)

@@ -176,6 +176,21 @@ export function renderTemplate(template: string, vars: Record<string, string>): 
   );
 }
 
+// For HTML bodies: variables carry user input (names, messages).
+export function renderHtmlTemplate(template: string, vars: Record<string, string>): string {
+  const escaped = Object.fromEntries(
+    Object.entries(vars).map(([key, value]) => [
+      key,
+      String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;"),
+    ])
+  );
+  return renderTemplate(template, escaped);
+}
+
 export async function getTemplate(
   db: Firestore,
   templateId: string

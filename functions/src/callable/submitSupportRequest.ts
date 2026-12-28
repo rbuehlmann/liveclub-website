@@ -4,7 +4,7 @@ import { db } from "../firebaseAdmin";
 import { verifyRecaptcha } from "../lib/recaptcha";
 import { sendMail, LIVECLUB_SUPPORT_EMAIL } from "../lib/mailer";
 import { smtpPassword, recaptchaSecretKey } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 
 type SupportPlatform = "website" | "ios" | "android";
 type SupportTopic = "bug" | "question" | "feature" | "feedback";
@@ -82,7 +82,7 @@ export const submitSupportRequest = onCall<SubmitSupportRequestRequest>(
     await sendMail({
       to: LIVECLUB_SUPPORT_EMAIL,
       subject: renderTemplate(template.subject, vars),
-      html: renderTemplate(template.html, vars),
+      html: renderHtmlTemplate(template.html, vars),
     }).catch(() => undefined);
 
     return { ok: true };

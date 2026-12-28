@@ -5,7 +5,7 @@ import { db } from "../firebaseAdmin";
 import { verifyRecaptcha } from "../lib/recaptcha";
 import { sendMail, LIVECLUB_TEAM_EMAIL } from "../lib/mailer";
 import { smtpPassword, recaptchaSecretKey } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 
 type RecommendationSource = "publicSearch" | "gameOpponent";
 
@@ -99,7 +99,7 @@ export const submitClubRecommendation = onCall<SubmitClubRecommendationRequest>(
     await sendMail({
       to: LIVECLUB_TEAM_EMAIL,
       subject: renderTemplate(template.subject, vars),
-      html: renderTemplate(template.html, vars),
+      html: renderHtmlTemplate(template.html, vars),
     }).catch(() => undefined);
 
     return { referralCode };

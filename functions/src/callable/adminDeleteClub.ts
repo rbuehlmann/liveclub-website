@@ -4,7 +4,7 @@ import { getStorage } from "firebase-admin/storage";
 import { db, auth, app } from "../firebaseAdmin";
 import { sendMail, LIVECLUB_TEAM_EMAIL } from "../lib/mailer";
 import { smtpPassword } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 import { buildAndUploadClubArchive, getArchiveDownloadUrl } from "../lib/clubArchive";
 
 interface AdminDeleteClubRequest {
@@ -145,7 +145,7 @@ export const adminDeleteClub = onCall<AdminDeleteClubRequest>(
     const redaktorRemovedTemplate = await getTemplate(db, "redaktorRemoved");
     const redaktorRemovedVars = { clubName: clubData.name ?? "" };
     const redaktorRemovedSubject = renderTemplate(redaktorRemovedTemplate.subject, redaktorRemovedVars);
-    const redaktorRemovedHtml = renderTemplate(redaktorRemovedTemplate.html, redaktorRemovedVars);
+    const redaktorRemovedHtml = renderHtmlTemplate(redaktorRemovedTemplate.html, redaktorRemovedVars);
     await Promise.all(
       membersSnap.docs.map(async (memberDoc) => {
         const uid = memberDoc.id;
@@ -182,7 +182,7 @@ export const adminDeleteClub = onCall<AdminDeleteClubRequest>(
       const vars = { clubName: clubData.name ?? "", reason: deletionReason };
       const template = await getTemplate(db, "clubDeleted");
       const subject = renderTemplate(template.subject, vars);
-      const html = renderTemplate(template.html, vars);
+      const html = renderHtmlTemplate(template.html, vars);
       await sendMail({ to: contactEmail, subject, html }).catch(() => undefined);
     }
 
@@ -200,7 +200,7 @@ export const adminDeleteClub = onCall<AdminDeleteClubRequest>(
       await sendMail({
         to: LIVECLUB_TEAM_EMAIL,
         subject: renderTemplate(template.subject, vars),
-        html: renderTemplate(template.html, vars),
+        html: renderHtmlTemplate(template.html, vars),
       }).catch(() => undefined);
     }
 

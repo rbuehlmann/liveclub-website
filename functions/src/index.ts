@@ -26,7 +26,6 @@ export { syncClubClaims } from "./callable/syncClubClaims";
 export { adminSetLicense } from "./callable/adminSetLicense";
 export { adminListClubs } from "./callable/adminListClubs";
 export { adminDeleteClub } from "./callable/adminDeleteClub";
-export { adminBackfillLogoCacheControl } from "./callable/adminBackfillLogoCacheControl";
 export { adminUpdateDemoClub } from "./callable/adminUpdateDemoClub";
 export { adminStartDemoTestGame } from "./callable/adminStartDemoTestGame";
 export { adminSendDemoTestPush } from "./callable/adminSendDemoTestPush";

@@ -18,7 +18,10 @@ const MAX_BASE64_LENGTH = 3000;
  */
 export async function fetchLogoThumbnail(logoUrl: string): Promise<string | null> {
   try {
-    const response = await fetch(logoUrl);
+    // logoUrl is client-writable: never let it point the server elsewhere.
+    const isStorage = logoUrl.startsWith("https://firebasestorage.googleapis.com/");
+    if (!isStorage && process.env.FUNCTIONS_EMULATOR !== "true") return null;
+    const response = await fetch(logoUrl, { redirect: "error" });
     if (!response.ok) return null;
     const buffer = Buffer.from(await response.arrayBuffer());
     const resized = await sharp(buffer)

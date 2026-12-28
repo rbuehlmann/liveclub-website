@@ -48,17 +48,27 @@ service cloud.firestore {
         (gameData.get('awayClubId', null) != null && isClubMember(gameData.awayClubId));
     }
 
-    // Fields that are only ever written by Cloud Functions (Admin SDK),
-    // never directly by a club member from the browser.
-    function unchangedOrAbsent(field) {
-      return !(field in request.resource.data) ||
-        (field in resource.data && request.resource.data[field] == resource.data[field]);
+    // Client-writable fields are explicit allow-lists: everything else
+    // (license, roles, public ids) is written by Cloud Functions only.
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // users/{uid}.email is used as a mail recipient, so it must be your own.
+    function ownEmail() {
+      return request.resource.data.email.lower() == request.auth.token.email.lower();
     }
 
     match /users/{userId} {
       allow read: if isSignedIn() && request.auth.uid == userId;
-      allow create: if isSignedIn() && request.auth.uid == userId;
-      allow update: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.data.keys().hasOnly(
+          ['uid', 'email', 'displayName', 'createdAt', 'publicDisplayName', 'notificationPrefs']) &&
+        (!('email' in request.resource.data) || ownEmail());
+      allow update: if isSignedIn() && request.auth.uid == userId &&
+        changedKeys().hasOnly(
+          ['uid', 'email', 'displayName', 'createdAt', 'publicDisplayName', 'notificationPrefs']) &&
+        (!changedKeys().hasAny(['email']) || ownEmail());
       allow delete: if false;
     }
 
@@ -68,8 +78,8 @@ service cloud.firestore {
       // publicClubId + trial license + membership are created atomically.
       allow create: if false;
       allow update: if isClubAdmin(clubId) &&
-        unchangedOrAbsent('publicClubId') &&
-        unchangedOrAbsent('createdAt');
+        changedKeys().hasOnly(
+          ['name', 'contactName', 'contactEmail', 'primaryColor', 'secondaryColor', 'logoUrl']);
       allow delete: if false;
 
       match /members/{memberId} {
@@ -89,7 +99,9 @@ service cloud.firestore {
         // publicTeamId can be generated collision-free (see createClub for
         // the same reasoning at the club level).
         allow create: if false;
-        allow update, delete: if isClubAdmin(clubId);
+        allow update: if isClubAdmin(clubId) &&
+          changedKeys().hasOnly(['name', 'shortName', 'active', 'archived']);
+        allow delete: if isClubAdmin(clubId);
       }
 
       match /licenses/{licenseId} {
@@ -186,7 +198,12 @@ service cloud.firestore {
       // invites + email addresses by just knowing a clubId.
       allow get: if true;
       allow list: if isSignedIn() && isClubAdmin(resource.data.clubId);
-      allow create: if isSignedIn() && isClubAdmin(request.resource.data.clubId);
+      allow create: if isSignedIn() && isClubAdmin(request.resource.data.clubId) &&
+        request.resource.data.role == 'reporter' &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.clubName ==
+          get(/databases/$(database)/documents/clubs/$(request.resource.data.clubId)).data.name;
       allow update: if false;
       allow delete: if isSignedIn() &&
         resource.data.status == 'pending' &&

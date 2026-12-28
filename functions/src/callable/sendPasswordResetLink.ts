@@ -2,7 +2,8 @@ import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { db, auth } from "../firebaseAdmin";
 import { sendMail } from "../lib/mailer";
 import { smtpPassword } from "../lib/secrets";
-import { getTemplate, renderTemplate } from "../lib/emailTemplates";
+import { allowMail } from "../lib/mailThrottle";
+import { getTemplate, renderTemplate, renderHtmlTemplate } from "../lib/emailTemplates";
 
 const SITE_ORIGIN = "https://liveclub.app";
 
@@ -27,6 +28,9 @@ export const sendPasswordResetLink = onCall<SendPasswordResetLinkRequest>(
       throw new HttpsError("invalid-argument", "E-Mail-Adresse fehlt.");
     }
 
+    // Same response when throttled, so nothing leaks about the address.
+    if (!(await allowMail("passwordReset", email))) return { ok: true };
+
     try {
       const resetUrl = await auth.generatePasswordResetLink(email, {
         url: `${SITE_ORIGIN}/login`,
@@ -36,7 +40,7 @@ export const sendPasswordResetLink = onCall<SendPasswordResetLinkRequest>(
       await sendMail({
         to: email,
         subject: renderTemplate(template.subject, vars),
-        html: renderTemplate(template.html, vars),
+        html: renderHtmlTemplate(template.html, vars),
       });
     } catch {
       // No such user, or link generation failed — swallow silently so the
