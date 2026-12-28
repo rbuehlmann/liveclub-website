@@ -82,12 +82,12 @@ export async function buildBadgeHtml(spec: BadgeSpec): Promise<string> {
   const text = escapeHtml(spec.followText);
 
   return `<div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:260px;padding:24px 20px;border-radius:20px;background:${bg.hex};color:${textColor};font-family:system-ui,sans-serif;text-align:center;">
-  <a href="${spec.targetUrl}" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;align-items:center;gap:10px;color:${textColor};text-decoration:none;">
+  <a href="${escapeHtml(spec.targetUrl)}" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;align-items:center;gap:10px;color:${textColor};text-decoration:none;">
     ${liveClubLogoSvg(28, logoFillFor(spec.background))}
     <strong style="font-size:14px;letter-spacing:0.5px;">${text}</strong>
     <img src="${qrDataUrl}" alt="QR-Code" width="140" height="140" style="border-radius:10px;background:#fff;padding:6px;" />
     <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;">
-${spec.clubIconUrl ? `      <img src="${spec.clubIconUrl}" alt="" width="20" height="20" style="border-radius:9999px;object-fit:contain;background:#fff;" />\n` : ""}      ${name}
+${spec.clubIconUrl ? `      <img src="${escapeHtml(spec.clubIconUrl)}" alt="" width="20" height="20" style="border-radius:9999px;object-fit:contain;background:#fff;" />\n` : ""}      ${name}
     </span>
   </a>
   <div style="display:flex;gap:8px;">

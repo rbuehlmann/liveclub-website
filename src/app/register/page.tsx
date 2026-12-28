@@ -83,7 +83,7 @@ function RegisterForm() {
               <span>
                 {t.rich("termsAcceptance", {
                   link: (chunks) => (
-                    <Link href="/terms-of-service" target="_blank" className="text-brand-red-link hover:underline">
+                    <Link prefetch={false} href="/terms-of-service" target="_blank" className="text-brand-red-link hover:underline">
                       {chunks}
                     </Link>
                   ),

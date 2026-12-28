@@ -217,7 +217,7 @@ function CreateClubForm() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={logoUrl} alt="" className="h-20 w-20 rounded object-contain" />
               )}
-              <input type="file" accept="image/*" onChange={handleLogoChange} disabled={uploadingLogo} />
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={handleLogoChange} disabled={uploadingLogo} />
               <p className="text-xs text-gray-500 dark:text-gray-400">{t("logoRecommendation")}</p>
               {uploadingLogo && <p className="text-xs text-gray-500 dark:text-gray-400">{t("uploadingLogo")}</p>}
               {logoError && (

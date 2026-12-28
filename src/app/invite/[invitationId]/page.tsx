@@ -250,7 +250,7 @@ export default function InvitePage() {
                       />
                       <span>
                         Ich habe die{" "}
-                        <Link href="/terms-of-service" target="_blank" className="text-brand-red-link hover:underline">
+                        <Link prefetch={false} href="/terms-of-service" target="_blank" className="text-brand-red-link hover:underline">
                           AGB
                         </Link>{" "}
                         gelesen und akzeptiere sie.

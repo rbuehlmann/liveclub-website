@@ -15,6 +15,7 @@ export function LanguageSwitcher({ basePath = "" }: { basePath?: string }) {
   return (
     <div className="flex items-center gap-1 text-xs font-medium">
       <Link
+        prefetch={false}
         href={basePath || "/"}
         className={locale === "de" ? "text-brand-red-link" : "text-gray-500 hover:text-brand-red-link dark:text-gray-400"}
       >
@@ -22,6 +23,7 @@ export function LanguageSwitcher({ basePath = "" }: { basePath?: string }) {
       </Link>
       <span className="text-gray-300 dark:text-gray-600">/</span>
       <Link
+        prefetch={false}
         href={`/en${basePath}`}
         className={locale === "en" ? "text-brand-red-link" : "text-gray-500 hover:text-brand-red-link dark:text-gray-400"}
       >

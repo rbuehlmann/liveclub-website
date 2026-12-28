@@ -165,7 +165,7 @@ export default function EditClubPage() {
                 </Button>
               </div>
             )}
-            <input type="file" accept="image/*" onChange={handleLogoChange} disabled={uploading} />
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={handleLogoChange} disabled={uploading} />
             <p className="text-xs text-gray-500 dark:text-gray-400">{t("logoRecommendation")}</p>
             {uploading && <p className="text-xs text-gray-500 dark:text-gray-400">{t("uploadingLogo")}</p>}
             {logoError && (

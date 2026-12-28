@@ -21,7 +21,7 @@ export const mdxComponents: MDXComponents = {
   li: (props) => <li {...props} className="pl-1" />,
   a: ({ href, ...props }) =>
     href?.startsWith("/") ? (
-      <Link href={href} {...props} className="text-brand-red-link hover:underline" />
+      <Link prefetch={false} href={href} {...props} className="text-brand-red-link hover:underline" />
     ) : (
       <a href={href} {...props} target="_blank" rel="noopener noreferrer" className="text-brand-red-link hover:underline" />
     ),

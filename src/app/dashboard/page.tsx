@@ -198,7 +198,7 @@ export default function DashboardOverviewPage() {
             <p className="mt-1 text-sm text-red-700 dark:text-red-400">
               {t.rich("suspendedContact", {
                 link: (chunks) => (
-                  <Link href="/support" className="underline">
+                  <Link prefetch={false} href="/support" className="underline">
                     {chunks}
                   </Link>
                 ),

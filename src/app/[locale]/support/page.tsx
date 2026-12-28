@@ -35,6 +35,7 @@ export default async function HelpHomePage({ params }: { params: Params }) {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
           {HELP_CATEGORIES.map((cat) => (
             <Link
+              prefetch={false}
               key={cat.slug}
               href={localizedPathname(locale, `/support/${cat.slug}`)}
               className="flex flex-col items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-6 text-center transition hover:border-brand-red/40 hover:shadow-sm dark:border-white/10 dark:bg-white/5"

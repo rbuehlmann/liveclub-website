@@ -1,3 +1,4 @@
+import { jsonLdString } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -63,7 +64,7 @@ export default async function PublicTeamPage({ params }: { params: Params }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <PublicTeamPageClient publicTeamId={publicTeamId} />
     </>
   );
