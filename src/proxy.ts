@@ -29,7 +29,10 @@ export const config = {
   // internally, which has no matching route and 404s (2026-09-18, found
   // while adding the feed-widget embed mode — every embed URL, including
   // the plain pre-existing single-game one, was broken by this).
+  //
+  // suche: redirect-only page for old bookmarks (app/suche), also outside
+  // app/[locale]/.
   matcher: [
-    "/((?!api|_next|_vercel|\\.well-known|dashboard|admin|login|register|onboarding|embed|icon|apple-icon|.*\\..*).*)",
+    "/((?!api|_next|_vercel|\\.well-known|dashboard|admin|login|register|onboarding|embed|icon|apple-icon|suche|.*\\..*).*)",
   ],
 };

@@ -35,7 +35,6 @@ function bothLocales(path: string): { url: string; alternates: { languages: Reco
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
     { path: "/", priority: 1, changeFrequency: "daily" as const },
-    { path: "/suche", priority: 0.6, changeFrequency: "weekly" as const },
     { path: "/verein-empfehlen", priority: 0.5, changeFrequency: "monthly" as const },
     { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" as const },
