@@ -420,7 +420,7 @@
     "backToSearch": "← Back to search",
     "teamOf": "Teams of {name}",
     "noTeamsYet": "No teams yet.",
-    "betaNotice": "Now available for iOS — Android coming soon",
+    "betaNotice": "For iPhone in the App Store. Android is available as a beta.",
     "registerClub": "Register your club",
     "mobileHeroSubtitle": "Follow games live on your phone. Stay updated on your club with push notifications.",
     "mobileAppCta": "Get the app for free",
@@ -431,7 +431,49 @@
     "mobileFeatureClubTitle": "Your club",
     "mobileFeatureClubBody": "Follow your team, anywhere",
     "freeForeverTitle": "100% free for fans.",
-    "freeForeverBody": "No registration. No subscription. No cost."
+    "freeForeverBody": "No registration. No subscription. No cost.",
+    "androidTesterCta": "Become an Android tester",
+    "pricingTrial": "Try free for 30 days, no credit card. No subscription, nothing renews by itself.",
+    "videoCaption": "Tap a goal, the push arrives.",
+    "faq": {
+      "heading": "Frequently asked questions",
+      "children": {
+        "question": "Does LiveClub show pictures of children?",
+        "answer": "No. Photos cannot be uploaded at all, only the club logo."
+      },
+      "authors": {
+        "question": "Who writes the texts?",
+        "answer": "Your club. You decide what is public and whether names appear. For youth teams we recommend not naming anyone."
+      },
+      "public": {
+        "question": "What is public?",
+        "answer": "Club name, logo, teams, scores, other match information and your announcements."
+      },
+      "data": {
+        "question": "Where is the data stored?",
+        "answer": "With Google Firebase in the USA. The website and e-mail run at Infomaniak in Switzerland. Payments go through Stripe. More in the <privacy>privacy policy</privacy>."
+      },
+      "editors": {
+        "question": "Does the same person always have to type?",
+        "answer": "No. You invite as many editors as you like by link. One person types per match and can hand over at any time."
+      },
+      "fans": {
+        "question": "Do fans need an account?",
+        "answer": "No. Get the app, follow the team, done. Free."
+      },
+      "android": {
+        "question": "Is LiveClub available for Android?",
+        "answer": "Yes, as a beta. We are looking for testers: <mail>support@liveclub.app</mail>"
+      },
+      "afterTrial": {
+        "question": "What happens after the 30 days?",
+        "answer": "Nothing is charged. If you want to continue, you buy 1 or 12 months. There is nothing to cancel."
+      }
+    },
+    "about": {
+      "heading": "Who is behind it?",
+      "text": "I am Raffael from Muri and I develop LiveClub myself. Questions? Write to me: <mail>support@liveclub.app</mail>"
+    }
   },
   "publicClub": {
     "notFound": "Club not found.",

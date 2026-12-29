@@ -430,7 +430,7 @@
     "backToSearch": "← Zurück zur Suche",
     "teamOf": "Mannschaft von {name}",
     "noTeamsYet": "Noch keine Mannschaften vorhanden.",
-    "betaNotice": "Jetzt für iOS verfügbar — Android folgt in Kürze",
+    "betaNotice": "Für iPhone im App Store. Android gibt es als Beta.",
     "registerClub": "Verein registrieren",
     "mobileHeroSubtitle": "Verfolge Spiele live auf deinem Handy. Bleib mit Push-Mitteilungen über deinen Verein informiert.",
     "mobileAppCta": "App kostenlos laden",
@@ -441,7 +441,49 @@
     "mobileFeatureClubTitle": "Dein Verein",
     "mobileFeatureClubBody": "Folge deinem Team, überall",
     "freeForeverTitle": "100% kostenlos für Fans.",
-    "freeForeverBody": "Keine Registrierung. Kein Abo. Keine Kosten."
+    "freeForeverBody": "Keine Registrierung. Kein Abo. Keine Kosten.",
+    "androidTesterCta": "Android-Tester werden",
+    "pricingTrial": "30 Tage gratis testen, ohne Kreditkarte. Kein Abo, nichts verlängert sich von selbst.",
+    "videoCaption": "Tor tippen, Push kommt an.",
+    "faq": {
+      "heading": "Häufige Fragen",
+      "children": {
+        "question": "Zeigt LiveClub Bilder von Kindern?",
+        "answer": "Nein. Fotos lassen sich gar nicht hochladen, nur das Vereinslogo."
+      },
+      "authors": {
+        "question": "Wer schreibt die Texte?",
+        "answer": "Euer Verein. Ihr entscheidet, was öffentlich steht und ob Namen vorkommen. Bei Junioren empfehlen wir, keine Namen zu nennen."
+      },
+      "public": {
+        "question": "Was ist öffentlich?",
+        "answer": "Vereinsname, Logo, Mannschaften, Spielstände, weitere Spielinformationen und eure Mitteilungen."
+      },
+      "data": {
+        "question": "Wo liegen die Daten?",
+        "answer": "Bei Firebase von Google in den USA. Website und E-Mail laufen bei Infomaniak in der Schweiz. Zahlungen laufen über Stripe. Mehr dazu in der <privacy>Datenschutzerklärung</privacy>."
+      },
+      "editors": {
+        "question": "Muss immer dieselbe Person tippen?",
+        "answer": "Nein. Ihr ladet beliebig viele Redaktoren per Link ein. Pro Spiel tippt eine Person, sie kann jederzeit übergeben."
+      },
+      "fans": {
+        "question": "Brauchen Fans ein Konto?",
+        "answer": "Nein. App laden, Team folgen, fertig. Gratis."
+      },
+      "android": {
+        "question": "Gibt es LiveClub für Android?",
+        "answer": "Ja, als Beta. Wir suchen Tester: <mail>support@liveclub.app</mail>"
+      },
+      "afterTrial": {
+        "question": "Was passiert nach den 30 Tagen?",
+        "answer": "Es wird nichts abgebucht. Wollt ihr weitermachen, kauft ihr 1 oder 12 Monate. Kündigen müsst ihr nichts."
+      }
+    },
+    "about": {
+      "heading": "Wer steckt dahinter?",
+      "text": "Ich bin Raffael aus Muri und entwickle LiveClub selbst. Fragen? Schreib mir: <mail>support@liveclub.app</mail>"
+    }
   },
   "publicClub": {
     "notFound": "Verein wurde nicht gefunden.",

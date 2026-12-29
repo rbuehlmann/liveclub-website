@@ -1,5 +1,5 @@
 import QRCode from "qrcode";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/storeLinks";
+import { APP_STORE_URL } from "@/lib/storeLinks";
 import { LIVECLUB_LOGO_PATH, LIVECLUB_LOGO_VIEWBOX } from "@/components/LiveClubLogo";
 
 // Real logo now (2026-09-18, see LiveClubLogo.tsx) — an inline <svg> (not an
@@ -42,14 +42,11 @@ export interface BadgeSpec {
   followText: string;
 }
 
-// Same badge image files the homepage/MobileAppPrompt already use
-// (public/badges/) — absolute URLs so the exported HTML/canvas still
-// resolves them correctly wherever it ends up pasted (a third-party site,
-// not liveclub.app itself). Android is still internal-testing-only (see
-// APP_STORE_URL/PLAY_STORE_URL in storeLinks.ts) but shown here anyway —
-// same convention the homepage already follows.
+// Same badge image file the homepage/MobileAppPrompt use (public/badges/) —
+// an absolute URL so the exported HTML/canvas still resolves it wherever it
+// ends up pasted (a third-party site, not liveclub.app itself). Android has
+// no badge as long as it has no public store entry.
 const APP_STORE_BADGE_URL = "https://liveclub.app/badges/app-store-badge.svg";
-const PLAY_STORE_BADGE_URL = "https://liveclub.app/badges/google-play-badge.svg";
 
 function resolveBackground(background: NeonBackground) {
   return NEON_BACKGROUNDS.find((b) => b.id === background) ?? NEON_BACKGROUNDS[0];
@@ -68,11 +65,11 @@ function escapeHtml(value: string): string {
  * styles only) with no script/iframe, since it needs no live data: a QR
  * code (inlined as a data URI, no extra request), a "LiveClub" wordmark,
  * the club's own icon, a short call-to-action, and — since a visitor scanning
- * this has no way to know a mobile app even exists otherwise — App Store/
- * Play Store badges at the bottom (2026-09-18 feedback). The QR/follow-text
+ * this has no way to know a mobile app even exists otherwise — the App Store
+ * badge at the bottom (2026-09-18 feedback). The QR/follow-text
  * portion is its own inner <a> (to the club/team page) rather than one
- * giant link wrapping everything, since the store badges need their own,
- * different hrefs — nested <a> tags aren't valid HTML.
+ * giant link wrapping everything, since the store badge needs its own href
+ * — nested <a> tags aren't valid HTML.
  */
 export async function buildBadgeHtml(spec: BadgeSpec): Promise<string> {
   const bg = resolveBackground(spec.background);
@@ -93,9 +90,6 @@ ${spec.clubIconUrl ? `      <img src="${escapeHtml(spec.clubIconUrl)}" alt="" wi
   <div style="display:flex;gap:8px;">
     <a href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer">
       <img src="${APP_STORE_BADGE_URL}" alt="App Store" style="height:32px;width:auto;" />
-    </a>
-    <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer">
-      <img src="${PLAY_STORE_BADGE_URL}" alt="Google Play" style="height:32px;width:auto;" />
     </a>
   </div>
 </div>`;
@@ -163,7 +157,6 @@ const FLYER_BASE = {
   iconSize: 20,
   nameFontSize: 13,
   badgeHeight: 32,
-  badgeGap: 8,
 };
 
 const FLYER_CARD_HEIGHT =
@@ -279,20 +272,12 @@ export async function renderBadgeToCanvas(spec: BadgeSpec, targetWidth = 1080): 
   );
   cursorY += iconSize + s(FLYER_BASE.outerGap);
 
-  // Store badges, side by side, centered — same reasoning as buildBadgeHtml.
+  // Store badge, centered — same as buildBadgeHtml.
   try {
-    const [appStore, playStore] = await Promise.all([
-      loadImage(APP_STORE_BADGE_URL),
-      loadImage(PLAY_STORE_BADGE_URL),
-    ]);
+    const appStore = await loadImage(APP_STORE_BADGE_URL);
     const badgeH = s(FLYER_BASE.badgeHeight);
     const appW = badgeH * (appStore.width / appStore.height);
-    const playW = badgeH * (playStore.width / playStore.height);
-    const gap = s(FLYER_BASE.badgeGap);
-    const totalW = appW + gap + playW;
-    const startX = (width - totalW) / 2;
-    ctx.drawImage(appStore, startX, cursorY, appW, badgeH);
-    ctx.drawImage(playStore, startX + appW + gap, cursorY, playW, badgeH);
+    ctx.drawImage(appStore, (width - appW) / 2, cursorY, appW, badgeH);
   } catch {
     // Skip silently — see doc comment above.
   }

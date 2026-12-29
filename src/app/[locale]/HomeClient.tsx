@@ -14,9 +14,18 @@ import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { HeroPhoneMockup, type HeroPhoneGame } from "@/components/home/HeroPhoneMockup";
 import { SearchMapDecoration } from "@/components/home/SearchMapDecoration";
-import { LICENSE_TIERS } from "@/lib/licenseTiers";
+import { PricingSection } from "@/components/home/PricingSection";
+import { HomeFaq } from "@/components/home/HomeFaq";
+import { AboutSection } from "@/components/home/AboutSection";
+import { AndroidBeta } from "@/components/home/AndroidBeta";
+import { DemoVideo } from "@/components/home/DemoVideo";
+import { Glow } from "@/components/home/Glow";
 import { useMobilePlatform } from "@/lib/useMobilePlatform";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/storeLinks";
+import { APP_STORE_URL } from "@/lib/storeLinks";
+
+// Counter strip (teams, clubs, games played, live now). Hidden while the
+// numbers are still small; set to true to show it again.
+const SHOW_STATS = false;
 
 // Values match clubs' stored `country` field exactly (always German —
 // registration itself isn't translated yet, see the 2026-08-24 i18n
@@ -344,8 +353,8 @@ export default function HomeClient() {
         <PublicHeader />
         <div className="relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 hidden dark:block">
-            <div className="absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-emerald/10 blur-3xl" />
-            <div className="absolute top-1/3 left-0 h-64 w-64 rounded-full bg-brand-red/10 blur-3xl" />
+            <Glow color="emerald" className="-top-56 -right-32 h-[34rem] w-[34rem]" />
+            <Glow color="red" className="top-[calc(33.333%-8rem)] -left-32 h-[32rem] w-[32rem]" />
           </div>
           <div className="relative mx-auto flex max-w-md flex-col items-center gap-6 px-4 py-10 text-center">
             {heroPhoneGame.isLive && (
@@ -412,17 +421,26 @@ export default function HomeClient() {
               </div>
             </div>
 
-            <div id="store-badges" className="flex scroll-mt-6 gap-3">
+            <div id="store-badges" className="flex scroll-mt-6 flex-col items-center gap-3">
               <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/badges/app-store-badge.svg" alt="App Store" className="h-10" />
               </a>
-              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/badges/google-play-badge.svg" alt="Google Play" className="h-10" />
-              </a>
+              <AndroidBeta className="items-center" />
             </div>
           </div>
+        </div>
+
+        {/* For clubs: the same prices, questions and contact as on desktop. */}
+        <div className="mx-auto flex max-w-md flex-col gap-8 px-4 pb-12">
+          <div className="border-t border-gray-200 pt-8 text-center dark:border-white/10">
+            <h2 className="font-teko text-3xl font-bold text-gray-900 dark:text-white">{t("clubCardTitle")}</h2>
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{t("clubCardBody")}</p>
+          </div>
+          <DemoVideo />
+          <PricingSection />
+          <HomeFaq />
+          <AboutSection />
         </div>
         <PublicFooter />
       </main>
@@ -438,8 +456,8 @@ export default function HomeClient() {
           mode keeps the plain page background. */}
       <section id="funktionen" className="relative overflow-hidden scroll-mt-6">
         <div className="pointer-events-none absolute inset-0 hidden dark:block">
-          <div className="absolute -top-40 right-0 h-[34rem] w-[34rem] rounded-full bg-brand-emerald/10 blur-3xl" />
-          <div className="absolute top-1/2 left-0 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-brand-red/10 blur-3xl" />
+          <Glow color="emerald" className="-top-72 -right-32 h-[50rem] w-[50rem]" />
+          <Glow color="red" className="top-1/2 -left-32 h-[42rem] w-[42rem] -translate-y-1/2" />
         </div>
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
           <div>
@@ -506,32 +524,36 @@ export default function HomeClient() {
 
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pb-16">
         {/* Stats strip */}
-        <div className="grid grid-cols-4 divide-x divide-gray-200 rounded-xl border border-gray-200 bg-white py-5 dark:divide-white/10 dark:border-white/10 dark:bg-white/5">
-          <div className="flex flex-col items-center gap-1">
-            <p className="font-teko text-3xl font-bold text-gray-900 dark:text-white">{registeredTeamsCount}</p>
-            <p className="text-center text-xs text-gray-500 dark:text-gray-400">{t("statsTeams")}</p>
+        {SHOW_STATS && (
+          <div className="grid grid-cols-4 divide-x divide-gray-200 rounded-xl border border-gray-200 bg-white py-5 dark:divide-white/10 dark:border-white/10 dark:bg-white/5">
+            <div className="flex flex-col items-center gap-1">
+              <p className="font-teko text-3xl font-bold text-gray-900 dark:text-white">{registeredTeamsCount}</p>
+              <p className="text-center text-xs text-gray-500 dark:text-gray-400">{t("statsTeams")}</p>
+            </div>
+            <div className="flex flex-col items-center gap-1">
+              <p className="font-teko text-3xl font-bold text-gray-900 dark:text-white">{licensedClubIds.size}</p>
+              <p className="text-center text-xs text-gray-500 dark:text-gray-400">{t("statsClubs")}</p>
+            </div>
+            <div className="flex flex-col items-center gap-1">
+              <p className="font-teko text-3xl font-bold text-gray-900 dark:text-white">
+                {gameStatusCounts.finished}
+              </p>
+              <p className="text-center text-xs text-gray-500 dark:text-gray-400">{t("statsFinished")}</p>
+            </div>
+            <div className="flex flex-col items-center gap-1">
+              <p
+                className={`font-teko text-3xl font-bold ${
+                  gameStatusCounts.live > 0 ? "text-brand-orange" : "text-gray-900 dark:text-white"
+                }`}
+              >
+                {gameStatusCounts.live}
+              </p>
+              <p className="text-center text-xs text-gray-500 dark:text-gray-400">{t("statsLive")}</p>
+            </div>
           </div>
-          <div className="flex flex-col items-center gap-1">
-            <p className="font-teko text-3xl font-bold text-gray-900 dark:text-white">{licensedClubIds.size}</p>
-            <p className="text-center text-xs text-gray-500 dark:text-gray-400">{t("statsClubs")}</p>
-          </div>
-          <div className="flex flex-col items-center gap-1">
-            <p className="font-teko text-3xl font-bold text-gray-900 dark:text-white">
-              {gameStatusCounts.finished}
-            </p>
-            <p className="text-center text-xs text-gray-500 dark:text-gray-400">{t("statsFinished")}</p>
-          </div>
-          <div className="flex flex-col items-center gap-1">
-            <p
-              className={`font-teko text-3xl font-bold ${
-                gameStatusCounts.live > 0 ? "text-brand-orange" : "text-gray-900 dark:text-white"
-              }`}
-            >
-              {gameStatusCounts.live}
-            </p>
-            <p className="text-center text-xs text-gray-500 dark:text-gray-400">{t("statsLive")}</p>
-          </div>
-        </div>
+        )}
+
+        <DemoVideo />
 
         {/* Search — full-width card (matches the stats strip above), with a
             decorative map alongside the fields on large screens. The
@@ -655,44 +677,9 @@ export default function HomeClient() {
           )}
         </div>
 
-        {/* Pricing — real tiers/prices from licenseTiers.ts (the same file
-            the dashboard billing page uses), tier *labels* re-translated
-            here rather than pulled from that file's hardcoded German
-            strings, same as the dashboard's own pricingTiers keys do. */}
-        <div id="preise" className="scroll-mt-6 text-center">
-          <h2 className="font-teko text-3xl font-bold text-gray-900 dark:text-white">
-            {t("pricingHeading")}
-          </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-gray-600 dark:text-gray-400">
-            {t("pricingSubtitle")}
-          </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {LICENSE_TIERS.map((tier) => (
-              <Card key={tier.id} className="flex flex-col items-center gap-4 text-center">
-                <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">
-                  {t(`pricingTiers.${tier.id}`)}
-                </p>
-                <div>
-                  <span className="font-teko text-4xl font-bold text-gray-900 dark:text-white">
-                    {tier.monthlyPrice}
-                  </span>
-                  <span className="text-sm text-gray-500 dark:text-gray-400"> {t("pricingPerMonth")}</span>
-                </div>
-                <p className="text-xs text-gray-400 dark:text-gray-500">
-                  {t("pricingOrYearly", { price: tier.yearlyPrice })}
-                </p>
-                {/* /register lives outside the [locale] tree (2026-08-24
-                    scope decision) — plain next/link, not the locale-aware
-                    one. */}
-                <NextLink href="/register" className="mt-2 w-full">
-                  <Button variant="secondary" fullWidth>
-                    {t("pricingCta")}
-                  </Button>
-                </NextLink>
-              </Card>
-            ))}
-          </div>
-        </div>
+        <PricingSection />
+        <HomeFaq />
+        <AboutSection />
 
         {/* Bottom CTA cards */}
         <div className="grid gap-4 sm:grid-cols-2">
@@ -700,18 +687,14 @@ export default function HomeClient() {
             <div>
               <h3 className="font-teko text-2xl font-bold text-brand-red">{t("appCardTitle")}</h3>
               <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{t("appCardBody")}</p>
-              <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">{t("betaNotice")}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/badges/app-store-badge.svg" alt="App Store" className="h-10" />
               </a>
-              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/badges/google-play-badge.svg" alt="Google Play" className="h-10" />
-              </a>
             </div>
+            <AndroidBeta className="items-start" />
           </Card>
 
           <Card className="flex flex-col justify-between gap-4">
